@@ -32,14 +32,46 @@ build · deepseek-v4.1-flash-free · → shell
 
 ## Установка
 
-Плагин уже лежит по пути, откуда OpenCode подхватывает плагины автоматически:
+Плагин — это одна папка с `index.ts`, зависимостей нет и `npm install` не нужен.
+Ставится любым из трёх способов.
 
-```
-~/.config/opencode/plugins/discord-rpc/index.ts
+### 1. Поставить плагин
+
+**Через CLI (глобально, обновляется командой):**
+
+```sh
+opencode plugin add github:lixynhay/opencode-discord-rpc
 ```
 
-Осталось дать ему Discord Application ID — Rich Presence в Discord не работает
-без приложения, которое её отображает:
+Без `#main` и без версии установится текущий коммит и останется на нём —
+обновление вручную: `opencode plugin update opencode-discord-rpc`. Чтобы
+обновления подтягивались сами при старте, ставь с веткой:
+
+```sh
+opencode plugin add github:lixynhay/opencode-discord-rpc#main
+```
+
+**Клон в глобальную папку плагинов** — OpenCode подхватывает всё из
+`~/.config/opencode/plugins/` без записи в конфиг:
+
+```sh
+git clone https://github.com/lixynhay/opencode-discord-rpc ~/.config/opencode/plugins/discord-rpc
+```
+
+На Windows то же самое кладёт папку в `%USERPROFILE%\.config\opencode\plugins\discord-rpc`.
+
+**Только для одного проекта** — в `.opencode/plugins/` внутри проекта:
+
+```sh
+git clone https://github.com/lixynhay/opencode-discord-rpc .opencode/plugins/discord-rpc
+```
+
+После установки проверь, что плагин загрузился: `/discord-rpc status`.
+Если нет — `/reload`, а если и после него нет, `opencode service restart`.
+
+### 2. Дать ему Discord Application ID
+
+Rich Presence в Discord не работает без приложения, которое её отображает:
 
 1. Открой https://discord.com/developers/applications → **New Application**.
 2. Назови его `OpenCode` (это имя увидят другие).

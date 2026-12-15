@@ -1,0 +1,29 @@
+{
+  "name": "opencode-discord-rpc",
+  "version": "1.0.0",
+  "description": "Discord Rich Presence for OpenCode: project, agent, model and running tool on your Discord profile",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "bun test"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "discord",
+    "discord-rpc",
+    "rich-presence"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lixynhay/opencode-discord-rpc.git"
+  },
+  "license": "MIT"
+}
